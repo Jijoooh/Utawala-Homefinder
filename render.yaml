@@ -2,6 +2,7 @@ services:
   - type: web
     name: utawala-homefinder
     runtime: php
+    rootDir: .
     buildCommand: "composer install --optimize-autoloader --no-dev"
     startCommand: "php artisan serve --host 0.0.0.0 --port $PORT"
     envVars:

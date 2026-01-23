@@ -1,0 +1,10 @@
+.env.local
+.env.*.local
+node_modules/
+vendor/
+storage/logs/*
+storage/app/uploads/*
+public/storage
+.DS_Store
+.vscode/
+*.log

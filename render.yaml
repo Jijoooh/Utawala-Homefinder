@@ -1,0 +1,85 @@
+services:
+  - type: web
+    name: utawala-homefinder
+    runtime: php
+    buildCommand: "composer install --optimize-autoloader --no-dev"
+    startCommand: "php artisan serve --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: utawala-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: utawala-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: utawala-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: utawala-db
+          property: username
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: utawala-db
+          property: password
+      - key: MPESA_CONSUMER_KEY
+        sync: false
+      - key: MPESA_CONSUMER_SECRET
+        sync: false
+      - key: MPESA_BUSINESS_SHORT_CODE
+        sync: false
+      - key: MPESA_PASS_KEY
+        sync: false
+      - key: MPESA_CALLBACK_URL
+        sync: false
+
+  - type: pserv
+    name: utawala-db
+    runtime: mysql
+    ipAllowList: [] # only accessible by other services
+
+  - type: worker
+    name: utawala-queue
+    runtime: php
+    buildCommand: "composer install --optimize-autoloader --no-dev"
+    startCommand: "php artisan queue:work"
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_KEY
+        generateValue: true
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        fromDatabase:
+          name: utawala-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: utawala-db
+          property: port
+      - key: DB_DATABASE
+        fromDatabase:
+          name: utawala-db
+          property: database
+      - key: DB_USERNAME
+        fromDatabase:
+          name: utawala-db
+          property: username
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: utawala-db
+          property: password
